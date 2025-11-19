@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceAnalytics - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+    <div class="container">
+        <div class="login-card">
+            <div class="logo-section">
+                <div class="logo">💰</div>
+                <h1>FinanceAnalytics</h1>
+                <p class="subtitle">By Khaerul Ananda - Mahasiswa</p>
+            </div>
+
+            <div class="login-form">
+                <div class="input-group">
+                    <label for="username">👤 Username</label>
+                    <input type="text" id="username" placeholder="Masukkan username" value="khaerul" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">🔒 Password</label>
+                    <input type="password" id="password" placeholder="Masukkan password" value="123" required>
+                </div>
+
+                <div class="error-message" id="loginError">
+                    ❌ Username atau password salah!
+                </div>
+
+                <button class="login-btn" onclick="Auth.login()">
+                    🚀 MASUK KE APLIKASI
+                </button>
+            </div>
+
+            <div class="demo-section">
+                <h3>📋 Akun Demo</h3>
+                <div class="demo-accounts">
+                    <div class="account-card">
+                        <div class="account-role">👨‍💼 Mahasiswa</div>
+                        <div class="account-info">User: <strong>khaerul</strong></div>
+                        <div class="account-info">Pass: <strong>123</strong></div>
+                    </div>
+                    <div class="account-card">
+                        <div class="account-role">👩‍💼 Administrator</div>
+                        <div class="account-info">User: <strong>admin</strong></div>
+                        <div class="account-info">Pass: <strong>admin</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script src="database.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Enter key support
+            document.getElementById('password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    Auth.login();
+                }
+            });
+            
+            // Auto focus
+            document.getElementById('username').focus();
+            
+            console.log('🔐 Login page loaded successfully!');
+        });
+    </script>
+</body>
+</html>

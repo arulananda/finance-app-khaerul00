@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceAnalytics - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="brand">
+                <div class="logo">💰</div>
+                <h1>FinanceAnalytics</h1>
+            </div>
+            <div class="user-menu">
+                <span class="user-greeting" id="userGreeting">Halo, User!</span>
+                <button class="logout-btn" onclick="Auth.logout()">
+                    <span class="logout-icon">🚪</span>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="Dashboard.showTab('analysis')">
+                <span class="nav-icon">📈</span>
+                Analisis Baru
+            </button>
+            <button class="nav-btn" onclick="Dashboard.showTab('history')">
+                <span class="nav-icon">📋</span>
+                Riwayat
+            </button>
+            <button class="nav-btn" onclick="Dashboard.showTab('reports')">
+                <span class="nav-icon">📊</span>
+                Laporan
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div class="welcome-card">
+                <div class="welcome-content">
+                    <h2 id="welcomeMessage">Selamat Datang di FinanceAnalytics!</h2>
+                    <p>Analisis keuangan perusahaan Anda dengan mudah dan akurat</p>
+                </div>
+                <div class="quick-stats" id="quickStats">
+                    <!-- Stats will be loaded by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Tab -->
+        <section id="analysisTab" class="tab-content active">
+            <div class="card">
+                <div class="card-header">
+                    <h3>📊 Analisis Keuangan Baru</h3>
+                    <p>Isi data keuangan perusahaan untuk dianalisis</p>
+                </div>
+
+                <form class="analysis-form" id="analysisForm">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="companyName">🏢 Nama Perusahaan</label>
+                            <input type="text" id="companyName" placeholder="Contoh: PT Sukses Makmur" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="period">📅 Periode Laporan</label>
+                            <input type="month" id="period" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="revenue">💰 Pendapatan (Rp)</label>
+                            <input type="number" id="revenue" placeholder="100,000,000" min="0" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="cogs">📦 HPP (Harga Pokok Penjualan)</label>
+                            <input type="number" id="cogs" placeholder="60,000,000" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="expenses">⚡ Biaya Operasional (Rp)</label>
+                            <input type="number" id="expenses" placeholder="20,000,000" min="0" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="assets">🏦 Total Aset (Rp)</label>
+                            <input type="number" id="assets" placeholder="500,000,000" min="0">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" onclick="Analysis.calculate()">
+                            <span class="btn-icon">🚀</span>
+                            Analisis Sekarang
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="Analysis.resetForm()">
+                            <span class="btn-icon">🔄</span>
+                            Reset Form
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div class="card results-card" id="resultsSection" style="display: none;">
+                <div class="card-header">
+                    <h3>📈 Hasil Analisis</h3>
+                    <p>Ringkasan performa keuangan perusahaan</p>
+                </div>
+
+                <div class="metrics-grid" id="metricsGrid">
+                    <!-- Metrics will be populated by JavaScript -->
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="financialChart"></canvas>
+                </div>
+
+                <div class="interpretation-section">
+                    <h4>💡 Interpretasi & Rekomendasi</h4>
+                    <div class="interpretation-content" id="interpretationContent">
+                        <!-- Interpretation will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="btn btn-success" onclick="Analysis.save()">
+                        <span class="btn-icon">💾</span>
+                        Simpan Analisis
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Tab -->
+        <section id="historyTab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3>📋 Riwayat Analisis</h3>
+                    <p>Data analisis keuangan yang telah disimpan</p>
+                </div>
+
+                <div class="history-controls">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Cari berdasarkan nama perusahaan...">
+                        <button class="btn btn-primary" onclick="History.search()">
+                            <span class="btn-icon">🔍</span>
+                            Cari
+                        </button>
+                    </div>
+                    <button class="btn btn-danger" onclick="History.clearAll()">
+                        <span class="btn-icon">🗑️</span>
+                        Hapus Semua
+                    </button>
+                </div>
+
+                <div class="history-list" id="historyList">
+                    <!-- History items will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Reports Tab -->
+        <section id="reportsTab" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <h3>📊 Laporan & Analytics</h3>
+                    <p>Grafik dan trend analisis keuangan</p>
+                </div>
+
+                <div class="reports-content">
+                    <div class="chart-row">
+                        <div class="chart-card">
+                            <h4>Trend Profitabilitas</h4>
+                            <canvas id="profitabilityChart"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h4>Distribusi Margin</h4>
+                            <canvas id="marginDistributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="reports-actions">
+                        <button class="btn btn-primary" onclick="Reports.exportPDF()">
+                            <span class="btn-icon">📥</span>
+                            Export PDF
+                        </button>
+                        <button class="btn btn-success" onclick="Reports.exportExcel()">
+                            <span class="btn-icon">📊</span>
+                            Export Excel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner">💰</div>
+            <p>Memuat...</p>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script src="database.js"></script>
+    <script src="script.js"></script>
+    <script src="chart.js"></script>
+    <script>
+        // Initialize dashboard when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            Dashboard.init();
+        });
+    </script>
+</body>
+</html>
